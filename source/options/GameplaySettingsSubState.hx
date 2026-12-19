@@ -139,6 +139,127 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		var option:Option = new Option('System Score Multiplier', "Choose the scoring system for note hits", 'systemScoreMultiplier', STRING,
 			['Psych', 'Codename']);
 		addOption(option);
+		// === QT FUCKED OPTIONS ===
+		var option:Option = new Option('Sawblade Hit Logic:',
+			'Cambia el comportamiento de el Sawblade Hit',
+			'hitLayerLogic',
+			STRING,
+			['kbBar', 'hitLayer', 'Legend']);
+		addOption(option);
+
+		var option:Option = new Option('Sawblade Hits:',
+			'Cantidad de Golpes / Hits que podras recibir de la Sierra antes de Morir\n(Solo si la logica del Sawblade Hit es kbBar)',
+			'sawsHits',
+			FLOAT);
+		option.scrollSpeed = 10;
+		option.minValue = 0;
+		option.maxValue = 10;
+		option.changeValue = 2;
+		option.decimals = 0;
+		addOption(option);
+
+		var option:Option = new Option('Modo Memorized',
+			'Te apetece mas Dificultad? Prueba este modo y juega QT sin ninguna Alerta',
+			'MemorizedMode',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Alert Skin:',
+			'Cambia el Aspecto / Skin de las Alertas',
+			'qtAlertSkin',
+			STRING,
+			['Evito', 'Red', 'Blue', 'Extreme-Evito', 'Extreme-Purple', 'Extreme-Liriuz', 'Evito-Blue', 'Red-Saws']);
+		addOption(option);
+
+		var option:Option = new Option('Sawblade Skin:',
+			'Cambia el Aspecto / Skin de las Sierras',
+			'qtSawSkin',
+			STRING,
+			['Default', 'OG', 'Rewired-EX', 'RAM']);
+		addOption(option);
+
+		var option:Option = new Option('Usar la Skin KB',
+			'Decide si usar las Alertas KB o las que elegiste en Alert Skin\n(Tambien aplica a los Sonidos de las Alertas)',
+			'useKBSkin',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Alert / Sawblade Sounds:',
+			'Cambia los Sonidos que Usaran las Alertas y Sierras desde la carpeta mechanics',
+			'qtSoundPath',
+			STRING,
+			['Default', 'Hazard', 'Kade']);
+		addOption(option);
+
+		var option:Option = new Option('Vol. de Alertas:',
+			'Cambia el Volumen de las Alertas',
+			'alertVol',
+			FLOAT);
+		option.scrollSpeed = 1;
+		option.minValue = 0;
+		option.maxValue = 1;
+		option.changeValue = 0.05;
+		option.decimals = 2;
+		addOption(option);
+
+		var option:Option = new Option('Vol. de Sierras:',
+			'Cambia el Volumen de las Sierras',
+			'sawbladeVol',
+			FLOAT);
+		option.scrollSpeed = 1;
+		option.minValue = 0;
+		option.maxValue = 1;
+		option.changeValue = 0.05;
+		option.decimals = 2;
+		addOption(option);
+
+		var option:Option = new Option('Vol. de SawHit:',
+			'Cambia el Volumen del SawHit',
+			'sawHitVol',
+			FLOAT);
+		option.scrollSpeed = 1;
+		option.minValue = 0;
+		option.maxValue = 1;
+		option.changeValue = 0.1;
+		option.decimals = 1;
+		addOption(option);
+
+		var option:Option = new Option('Sonido del SawHit:',
+			'Cambia el sonido del SawHit',
+			'sawHitSound',
+			STRING,
+			['sawbladeHit', 'bonk']);
+		addOption(option);
+
+		var option:Option = new Option('CM / Camera Movement',
+			'Movimiento de Camara cuando Tú o el Oponente Canta',
+			'moveCamera',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Intensidad de CM:',
+			'Intensidad del Movimiento de Camara',
+			'Intensity',
+			FLOAT);
+		option.scrollSpeed = 25;
+		option.minValue = 0;
+		option.maxValue = 50;
+		option.changeValue = 5;
+		option.decimals = 0;
+		addOption(option);
+
+		var option:Option = new Option('Voces Clásicas',
+			'Cambia las Voces de la canción actual por las clásicas\n(Solo si la canción tiene Voices-classic)',
+			'classicVoices',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Color del TimeBar Error:',
+			'Cambia el color del Time Bar durante el streetError / Pantallazo',
+			'timeColor',
+			STRING,
+			['Azul', 'Rojo']);
+		addOption(option);
 
 		super();
 	}
