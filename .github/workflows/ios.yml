@@ -1,0 +1,46 @@
+name: Build iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build_ios:
+    name: Build iOS IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@v2
+        with:
+          haxe-version: 4.3.6
+
+      - name: Setup Lime and Libraries
+        run: |
+          haxelib setup ~/haxelib
+          haxelib install hmm --quiet
+          haxelib run hmm install
+          haxelib run lime setup -y
+
+      - name: Build iOS Release
+        run: |
+          haxelib run lime build ios -release -nocodesign
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find export/release/ios -name "*.app" | head -n 1)
+          cp -r "$APP_PATH" Payload/
+          zip -r PlusEngine-QT-iOS.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlusEngine-QT-iOS
+          path: PlusEngine-QT-iOS.ipa
