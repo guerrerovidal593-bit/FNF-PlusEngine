@@ -11,6 +11,23 @@ import mobile.backend.PsychJNI;
 // Add a variable here and it will get automatically saved
 @:structInit class SaveVariables
 {
+		// QT FUCKED OPTIONS
+	public var hitLayerLogic:String = 'hitLayer';
+	public var sawsHits:Float = 6;
+	public var MemorizedMode:Bool = false;
+	public var qtAlertSkin:String = 'Evito';
+	public var qtSawSkin:String = 'Default';
+	public var useKBSkin:Bool = false;
+	public var qtSoundPath:String = 'Kade';
+	public var alertVol:Float = 0.9;
+	public var sawbladeVol:Float = 0.65;
+	public var sawHitVol:Float = 1.0;
+	public var sawHitSound:String = 'sawbladeHit';
+	public var moveCamera:Bool = false;
+	public var Intensity:Float = 25;
+	public var classicVoices:Bool = false;
+	public var timeColor:String = 'Azul';
+
 	// Mobile / touch
 	public var extraButtons:String = "NONE"; // mobile extra button option
 	public var hitboxPos:Bool = true; // hitbox extra button position option
