@@ -37,17 +37,17 @@ on:
         description: "Build macOS Intel"
         type: boolean
         default: true
-#       build_ios:
-#         description: "Build iOS"
-#         type: boolean
-#         default: true
-#       apple_runner:
-#         description: "ARM64 macOS runner for macOS and iOS"
-#         type: choice
-#         default: macos-26
-#         options:
-#           - macos-26
-#           - macos-15
+       build_ios:
+       description: "Build iOS"
+         type: boolean
+         default: true
+       apple_runner:
+         description: "ARM64 macOS runner for macOS and iOS"
+         type: choice
+         default: macos-26
+         options:
+           - macos-26
+           - macos-15
       publish_all:
         description: "Publish dev prerelease (all active targets required)"
         type: boolean
@@ -76,14 +76,14 @@ jobs:
       build_windows: ${{ steps.set_outputs.outputs.build_windows }}
 #       build_macos_arm64: ${{ steps.set_outputs.outputs.build_macos_arm64 }}
       build_macos_intel: ${{ steps.set_outputs.outputs.build_macos_intel }}
-#       build_ios: ${{ steps.set_outputs.outputs.build_ios }}
+      build_ios: ${{ steps.set_outputs.outputs.build_ios }}
       publish_all: ${{ steps.set_outputs.outputs.publish_all }}
       dev_build: ${{ steps.set_outputs.outputs.dev_build }}
     steps:
       - id: set_outputs
-#         env:
+         env:
 #           INPUT_BUILD_MACOS_ARM64: ${{ inputs.build_macos_arm64 }}
-#           INPUT_BUILD_IOS: ${{ inputs.build_ios }}
+            INPUT_BUILD_IOS: ${{ inputs.build_ios }}
         run: |
           if [[ "${{ github.event_name }}" == "push" ]] || [[ "${{ github.event_name }}" == "pull_request" ]]; then
             echo "build_linux=true" >> "$GITHUB_OUTPUT"
@@ -92,7 +92,7 @@ jobs:
             echo "build_windows=true" >> "$GITHUB_OUTPUT"
             # echo "build_macos_arm64=true" >> "$GITHUB_OUTPUT"
             echo "build_macos_intel=true" >> "$GITHUB_OUTPUT"
-            # echo "build_ios=true" >> "$GITHUB_OUTPUT"
+            echo "build_ios=true" >> "$GITHUB_OUTPUT"
             echo "publish_all=true" >> "$GITHUB_OUTPUT"
             if [[ "$GITHUB_REF_NAME" == "dev" || "$GITHUB_BASE_REF" == "dev" ]]; then
               echo "dev_build=true" >> "$GITHUB_OUTPUT"
@@ -106,7 +106,7 @@ jobs:
             echo "build_windows=${{ inputs.build_windows }}" >> "$GITHUB_OUTPUT"
             # echo "build_macos_arm64=$INPUT_BUILD_MACOS_ARM64" >> "$GITHUB_OUTPUT"
             echo "build_macos_intel=${{ inputs.build_macos_intel }}" >> "$GITHUB_OUTPUT"
-            # echo "build_ios=$INPUT_BUILD_IOS" >> "$GITHUB_OUTPUT"
+            echo "build_ios=$INPUT_BUILD_IOS" >> "$GITHUB_OUTPUT"
             echo "publish_all=${{ inputs.publish_all }}" >> "$GITHUB_OUTPUT"
             echo "dev_build=${{ inputs.dev_build }}" >> "$GITHUB_OUTPUT"
           fi
